@@ -7,8 +7,11 @@ interface Params<T> {
   loading: boolean;
   error: ErrorType;
 }
-
-export function useFetch<T>(url: string): Params<T> {
+// useFetch -> key
+//   ->espacion de memoria
+//   ->function
+//  es una referencia a un espacio de memoria y alli tenemos una funcion
+export const useFetch = <T>(url: string): Params<T> => {
   const [data, setData] = useState<Data<T>>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ErrorType>(null);
@@ -41,4 +44,4 @@ export function useFetch<T>(url: string): Params<T> {
 
   return { data, loading, error };
   // return Params<T>
-}
+};
