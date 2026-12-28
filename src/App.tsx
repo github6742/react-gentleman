@@ -1,7 +1,9 @@
-import { useState } from "react";
-import { useEffect } from "react";
+// import { useState } from "react";
+// import { useEffect } from "react";
 // import { Button } from "./components/Button/Button";
 import "./App.css";
+import { useFetch } from "./hooks";
+const url = "https://api.example.com/data";
 
 function App() {
   // 1 - mount
@@ -17,37 +19,36 @@ function App() {
   //   </>
   // )
 
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  // const [data, setData] = useState([]);
+  // const [loading, setLoading] = useState(false);
+  // const [error, setError] = useState("");
 
   // const consoleLoader = (loadingValue: boolean) => {
   //   setLoading(loadingValue);
   //   console.info(loading);
   // };
-
-  const fetchData = async () => {
-    setLoading(true);
-    //consoleLoader(true);
-    try {
-      const response = await fetch("https://api.example.com/data");
-      console.log("error-0");
-      if (!response.ok) {
-        console.log("error");
-        throw new Error("Error al obtener los datos");
-      }
-      const jsonData = await response.json();
-      setData(jsonData);
-    } catch (err) {
-      console.log("<" + err + "<");
-      //setError(err as string);
-      setError("errorrrr");
-      setLoading(false);
-    } finally {
-      setLoading(false);
-      //consoleLoader(false);
-    }
-  };
+  // const fetchData = async () => {
+  //   //setLoading(true);
+  //   //consoleLoader(true);
+  //   try {
+  //     const response = await fetch("https://api.example.com/data");
+  //     console.log("error-0");
+  //     if (!response.ok) {
+  //       console.log("error");
+  //       throw new Error("Error al obtener los datos");
+  //     }
+  //     const jsonData = await response.json();
+  //     //setData(jsonData);
+  //   } catch (err) {
+  //     console.log("<" + err + "<");
+  //     //setError(err as string);
+  //    // setError("errorrrr");
+  //     //setLoading(false);
+  //  /* } finally {
+  //     setLoading(false);
+  //     //consoleLoader(false);
+  //   }*/
+  // };
 
   // maneja el ciclo de vida de un componente
   // es para sincronizar con  entidades externas--
@@ -55,18 +56,24 @@ function App() {
   // operaciones asincronas
   // cuando viene algo de afuera de la aplicacion
   // parametros de afuera
-  useEffect(() => {
-    // 1 - cuando se monta el componente
-    // 2 - cada vez que se modifique uno de los valores del state, que esten en el arreglo de dependencia
-    fetchData();
-  }, []);
+  // useEffect(() => {
+  //   // 1 - cuando se monta el componente
+  //   // 2 - cada vez que se modifique uno de los valores del state, que esten en el arreglo de dependencia
+  //   fetchData();
+  // }, []);
+  interface Data {
+    name: string;
+    lastName: string;
+    age: number;
+  }
+  const { data, error, loading } = useFetch<Data>(url);
 
   if (loading) {
     return <div>Cargando...</div>;
   }
 
   if (error) {
-    return <div>Hay un error: {error}</div>;
+    return <div>Hay un error: {error.message}</div>;
   }
   // se utiliza para liberar memoria
   return <div>{JSON.stringify(data)} </div>;
